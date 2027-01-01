@@ -1,0 +1,18 @@
+name = "stellar-pq-account"
+main = "coordinator/src/worker.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "playground/dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/ws", "/health"]
+
+[durable_objects]
+bindings = [
+  { name = "COORDINATOR", class_name = "CoordinatorRoom" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CoordinatorRoom"]

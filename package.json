@@ -1,0 +1,42 @@
+{
+  "name": "stellar-pq-wallet",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "https://github.com/starfish-mpc/stellar-pq-wallet",
+  "scripts": {
+    "build:ext": "node extension/build-esbuild.js",
+    "build:ui": "npx vite build --config playground/vite.config.ts",
+    "build": "npm run build:ext && npm run build:ui",
+    "typecheck:ext": "npx tsc -p extension/tsconfig.json --noEmit",
+    "test": "bun test playground/src/contractSpec.test.ts playground/src/tokens.test.ts coordinator/src/sponsor.test.ts",
+    "dev:coordinator": "bun run coordinator/local-server.ts",
+    "dev:ui": "npx vite --config playground/vite.config.ts",
+    "deploy": "npm run build && npx wrangler deploy --config wrangler.toml"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.8.0",
+    "@scure/base": "1.2.6",
+    "@stellar/stellar-sdk": "14.6.1",
+    "@wallet-standard/base": "1.1.1",
+    "@wallet-standard/core": "1.1.2",
+    "@wallet-standard/errors": "0.1.2",
+    "buffer": "6.0.3",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "ws": "8.18.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.323",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/ws": "8.18.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "esbuild": "0.25.12",
+    "typescript": "6.0.2",
+    "vite": "6.4.4"
+  }
+}

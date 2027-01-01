@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Stellar PQ Wallet",
+  "description": "Standalone Post-Quantum (ML-DSA / FIPS 204) Soroban Smart Account Wallet for Stellar (Testnet & Mainnet)",
+  "version": "0.1.2",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://stellar-pq.starfish.industries/*",
+    "https://soroban-testnet.stellar.org/*",
+    "https://mainnet.sorobanrpc.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "action": {
+    "default_icon": {
+      "64": "images/pq-shield-64.png",
+      "128": "images/pq-shield-128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "64": "images/pq-shield-64.png",
+    "128": "images/pq-shield-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["dist/content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:* wss: ws://127.0.0.1:* ws://localhost:*"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "resources": ["dist/inpage.js"]
+    }
+  ]
+}

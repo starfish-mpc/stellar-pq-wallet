@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.wrangler/
+.env*
+extension/.env*
+extension/dist/
+extension/build/
+playground/dist/
+playground/public/downloads/
+*.log

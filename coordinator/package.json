@@ -1,0 +1,16 @@
+{
+  "name": "stellar-pq-multisig-coordinator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ext": "node ../extension/build-esbuild.js",
+    "sign:firefox": "node ../extension/sign-firefox.js",
+    "build:ui": "npx vite build --config ../playground/vite.config.ts",
+    "build:all": "npm run build:ext && npm run build:ui",
+    "dev:local": "bun run local-server.ts",
+    "dev:cf": "npx wrangler dev --config ../wrangler.toml",
+    "deploy:cf": "npx wrangler deploy --config ../wrangler.toml",
+    "deploy:all": "npm run build:all && npx wrangler deploy --config ../wrangler.toml"
+  }
+}
